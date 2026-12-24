@@ -119,3 +119,7 @@ docker run -p 80:80 competition-admin-web
 - 登录接口为 `/user/login/`，令牌刷新接口为 `/user/token/refresh/`，详见 `src/api/user.ts`。
 - AI 对话接口为 `/ai/chat/` 与 `/ai/history/`，详见 `src/api/ai.ts`。
 - 后端环境变量与测试账号见 [../backend/Readme.md](../backend/Readme.md) 和 [../backend/testinfo.txt](../backend/testinfo.txt)。
+
+## 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源协议，版权归 zhuzilina 所有；项目基于 vue-pure-admin 改造，`LICENSE` 中保留了 pure-admin 的原始版权声明。

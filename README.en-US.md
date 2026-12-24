@@ -112,3 +112,7 @@ The `Dockerfile` builds with `node:20-alpine` + pnpm and serves with `nginx:stab
 - Login: `/user/login/`; token refresh: `/user/token/refresh/` (`src/api/user.ts`).
 - AI chat: `/ai/chat/` and `/ai/history/` (`src/api/ai.ts`).
 - Backend environment and test accounts: see [../backend/Readme.md](../backend/Readme.md) and [../backend/testinfo.txt](../backend/testinfo.txt).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE), copyright zhuzilina. It is built on vue-pure-admin (MIT); the original pure-admin copyright notice is retained in `LICENSE`.
