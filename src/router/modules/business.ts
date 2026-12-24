@@ -85,11 +85,10 @@ export default [
     path: "/competition",
     name: "Competition",
     component: Layout, // 关键
-    redirect: "/competition/overview",
+    redirect: "/competition/activities",
     meta: {
       title: "竞赛管理",
       icon: "ri:trophy-line",
-      roles: ["CompetitionAdministrator"],
       rank: 20
     },
     children: [
@@ -97,25 +96,37 @@ export default [
         path: "/competition/overview",
         name: "CompOverview",
         component: () => import("@/views/competition/overview/index.vue"),
-        meta: { title: "总览" }
+        meta: { 
+            title: "总览",
+	    roles: ["CompetitionAdministrator"],
+	}
       },
       {
         path: "/competition/activities",
         name: "CompActivities",
         component: () => import("@/views/competition/activities/index.vue"),
-        meta: { title: "竞赛活动" }
+        meta: { 
+            title: "竞赛活动",
+	    roles: ["CompetitionAdministrator","Student", "Teacher"],
+	}
       },
       {
         path: "/competition/search",
         name: "CompSearch",
         component: () => import("@/views/competition/search/index.vue"),
-        meta: { title: "查询竞赛" }
+        meta: { 
+            title: "查询竞赛",
+	    roles: ["CompetitionAdministrator"],
+	}
       },
       {
         path: "/competition/entry",
         name: "CompEntry",
         component: () => import("@/views/competition/entry/index.vue"),
-        meta: { title: "竞赛录入" }
+        meta: { 
+            title: "竞赛录入",
+	    roles: ["CompetitionAdministrator"],
+	}
       }
     ]
   },

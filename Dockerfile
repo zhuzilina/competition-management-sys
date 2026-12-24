@@ -1,12 +1,20 @@
 FROM node:20-alpine as build-stage
 
 WORKDIR /app
-RUN corepack enable
-RUN corepack prepare pnpm@latest --activate
 
+# ==================== 彻底移除 Corepack，改用纯 NPM 方案 ====================
+# 1. 先把自带的 npm 镜像源改成国内的
 RUN npm config set registry https://registry.npmmirror.com
 
+# 2. 直接用 npm 全局安装 pnpm（绕过 corepack 的在线下载限制）
+RUN npm install -g pnpm
+
+# 3. 确保 pnpm 也使用国内源
+RUN pnpm config set registry https://registry.npmmirror.com
+# =========================================================================
+
 COPY .npmrc package.json pnpm-lock.yaml ./
+
 RUN pnpm install --frozen-lockfile
 
 COPY . .
